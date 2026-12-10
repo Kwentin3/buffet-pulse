@@ -1,29 +1,15 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-.eggs/
-dist/
-build/
-.venv/
-venv/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
 # Environment & secrets
 .env
 .env.*
-!.env.example
 secrets/
 *.pem
 *.key
 
-# Local hotel footage, reference images, configs & run artifacts (NEVER commit to public repo)
+# Local hotel footage, client notes, experiments & scratch (NEVER commit to public repo)
 data/
 runs/
 clients/
+scratch/
 *.mp4
 *.mov
 *.avi
@@ -31,7 +17,12 @@ clients/
 *.ts
 *.h264
 
-# OS / IDE
+# Python / OS / IDE
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
 .DS_Store
 Thumbs.db
 .vscode/
