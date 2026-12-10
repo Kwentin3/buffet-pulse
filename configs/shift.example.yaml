@@ -1,0 +1,55 @@
+# Example shift configuration for buffet-pulse.
+# Copy to data/<your-shift>.yaml and adjust normalized ROI boxes [x1, y1, x2, y2] in [0.0, 1.0].
+
+shift_id: "breakfast-example"
+shift_name: "Завтрак (пример)"
+start_time: "07:00"
+end_time: "10:00"
+guest_count: 220
+
+# Delta engine parameters
+analysis:
+  smoothing_window: 3          # Rolling median window over visible observations
+  restock_jump_pct: 25.0       # Upward jump >= 25% counts as a restock / top-up
+  low_threshold_pct: 20.0      # Below 20% = tray is critically low / empty
+  min_low_minutes: 8.0         # Sustained low duration before flagging a service gap
+  stop_cook_window_minutes: 30 # Suppress refill alerts in the final N minutes of service
+  min_confidence: 0.55         # Ignore low-confidence VLM guesses
+
+trays:
+  - tray_id: "scrambled_eggs"
+    name: "Яичница-скрэмбл"
+    pan_type: "deep"           # flat | deep (deep pans need wall-height cue in prompt)
+    full_load_kg: 3.0
+    cost_per_kg_rub: 420.0
+    roi: [0.05, 0.20, 0.30, 0.55]
+    # Optional reference frames for paired VLM comparison (keep real files in gitignored data/)
+    ref_empty_image: null
+    ref_full_image: null
+
+  - tray_id: "cottage_cheese_bake"
+    name: "Творожная запеканка"
+    pan_type: "flat"
+    full_load_kg: 2.5
+    cost_per_kg_rub: 540.0
+    roi: [0.35, 0.20, 0.60, 0.55]
+    ref_empty_image: null
+    ref_full_image: null
+
+  - tray_id: "sausages"
+    name: "Сосиски молочные"
+    pan_type: "flat"
+    full_load_kg: 2.8
+    cost_per_kg_rub: 610.0
+    roi: [0.65, 0.20, 0.92, 0.55]
+    ref_empty_image: null
+    ref_full_image: null
+
+  - tray_id: "cheese_platter"
+    name: "Сырная нарезка"
+    pan_type: "flat"
+    full_load_kg: 1.4
+    cost_per_kg_rub: 1150.0
+    roi: [0.10, 0.60, 0.45, 0.90]
+    ref_empty_image: null
+    ref_full_image: null

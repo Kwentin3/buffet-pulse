@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Local hotel footage, reference images, configs & run artifacts (NEVER commit to public repo)
+data/
+runs/
+clients/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.ts
+*.h264
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
